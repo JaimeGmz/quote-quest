@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+  --bg: #0d0d1a;
+  --bg2: #13132a;
+  --bg3: #1a1a35;
+  --cyan: #00f5ff;
+  --magenta: #ff00e4;
+  --yellow: #ffe600;
+  --green: #00ff88;
+  --red: #ff3d6b;
+  --purple: #9d4edd;
+  --text: #f0e6ff;
+  --text-dim: #8878aa;
+  --border: rgba(0, 245, 255, 0.25);
+  --shadow-cyan: 0 0 20px rgba(0, 245, 255, 0.4);
+  --shadow-magenta: 0 0 20px rgba(255, 0, 228, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scanlines retro effect */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
